@@ -38,12 +38,41 @@
 | [docs/en/01-overview.md](docs/en/01-overview.md) | Service overview: positioning, features, tech (LoRA hotswap, 8-bit quant), homepage structure |
 | [docs/en/02-pricing.md](docs/en/02-pricing.md) | Full pricing: 4 plans, annual discount, 30-day satisfaction guarantee |
 | [docs/en/03-models.md](docs/en/03-models.md) | Model catalog: all 239 models A–Z, leaderboard mechanism, base-model analysis |
+| [docs/en/03a-model-specs.md](docs/en/03a-model-specs.md) | Full 151-model spec table (params / context / quant / HF links) from the public API |
 | [docs/en/04-api-docs.md](docs/en/04-api-docs.md) | API reference digest: 43 endpoints, vLLM parameter surface, Arli extensions, code examples |
 | [docs/en/05-quick-start.md](docs/en/05-quick-start.md) | Quick-start guides: coding & roleplay setups, supported clients (SillyTavern, Roo Code…) |
 | [docs/en/07-policies.md](docs/en/07-policies.md) | Terms & privacy: zero-log commitments, data handling, prohibited uses |
 | [docs/en/08-ecosystem.md](docs/en/08-ecosystem.md) | Ecosystem: r/ArliAI, OpenRouter status, HuggingFace org (78 models), community sentiment |
+| [docs/en/09-visual-overview.md](docs/en/09-visual-overview.md) | 📊 6 Mermaid diagrams: architecture, ecosystem, API map, pricing, decision guides |
+| [docs/en/10-comparison.md](docs/en/10-comparison.md) | ⚖️ Arli AI vs Ollama vs OpenRouter + other uncensored-API providers |
 | [docs/zh-TW/00-summary.md](docs/zh-TW/00-summary.md) | 繁體中文研究摘要 (Traditional Chinese summary) |
+| [docs/zh-TW/01-comparison.md](docs/zh-TW/01-comparison.md) | 繁中版方案比較(含決策流程圖) |
 | [research/zh-site-notes.md](research/zh-site-notes.md) | 繁中筆記:zh(簡體)版網站觀察、術語對照表 (zh-site observations & terminology table) |
+| [weekly/](weekly/) | 📅 Weekly snapshots with automatic add/remove diffs (first: 2026-12-08) |
+| [scripts/snapshot.py](scripts/snapshot.py) | Key-free snapshot generator (`python3 scripts/snapshot.py`) |
+| [WEEKLY.md](WEEKLY.md) | How to keep this repo fresh every week (~10 min routine) |
+| [CHANGELOG.md](CHANGELOG.md) | What changed and when |
+
+### Architecture at a Glance
+
+```mermaid
+flowchart LR
+    U["Client (SillyTavern, Roo Code, OpenAI SDK)"] --> GW["api.arliai.com"]
+    GW --> TXT["vLLM text engine + LoRA hot-swap"]
+    GW --> IMG["Image engines (SD.Next + vLLM-Omni)"]
+    TXT --> BASE["8-bit bases: Gemma-4-31B, Qwen3.8-27B"]
+    GW -. "zero-log: prompts never touch storage" .-> NO["(no persistent content storage)"]
+```
+
+### Weekly Updates
+
+The model catalog changes weekly and Arli AI exposes key-free monitoring endpoints, so this repo publishes a **dated snapshot every week** with automatic add/remove diffs:
+
+```bash
+python3 scripts/snapshot.py   # writes weekly/snapshot-YYYY-MM-DD.md
+```
+
+Latest: [weekly/snapshot-2026-12-08.md](weekly/snapshot-2026-12-08.md) — see [WEEKLY.md](WEEKLY.md) for the ~10-minute weekly routine.
 
 ### Methodology
 
@@ -56,7 +85,8 @@
 
 1. The homepage FAQ still mentions a "Starter" plan, but it no longer exists on the pricing page — a remnant of a removed free tier.
 2. Arli's OpenRouter listing is effectively dead: 1 model (QwQ 32B RpR v1), unserved since 2026-01-04. The community focus is now the in-house platform + HuggingFace releases (Derestricted / RpR series).
-3. Model detail pages render client-side, so context sizes/rankings per model were not capturable in the snapshot; only the complete A–Z model name list (JSON-LD) was.
+3. Model detail pages render client-side, so context sizes/rankings per model were not capturable in the snapshot; only the complete A–Z model name list (JSON-LD) was. (Resolved in v1.1: the public `/model/all` API exposes full specs — see [03a-model-specs.md](docs/en/03a-model-specs.md).)
+4. The public API reveals traffic reality: **DeepSeek-V4.1-Flash-1017 (552B, official release model) dominates usage** — ~141K requests/day and ~57.7% live busyness, far ahead of every Gemma/Qwen fine-tune. The "unrestricted fine-tune" catalog and the "big official model" tier coexist, with different roles.
 
 ---
 
@@ -92,12 +122,41 @@
 | [docs/en/01-overview.md](docs/en/01-overview.md) | 服務總覽:定位、功能、技術特點(LoRA 熱切換、8-bit 量化)、首頁架構 |
 | [docs/en/02-pricing.md](docs/en/02-pricing.md) | 完整定價:4 方案、年繳折扣、30 天滿意保證 |
 | [docs/en/03-models.md](docs/en/03-models.md) | 模型目錄:全部 239 個模型 A–Z、排行榜機制、基底模型分析 |
+| [docs/en/03a-model-specs.md](docs/en/03a-model-specs.md) | 151 個 text 模型規格總表(參數量 / context / 量化 / HF 連結,取自公開 API) |
 | [docs/en/04-api-docs.md](docs/en/04-api-docs.md) | API 文件摘要:43 端點、vLLM 參數面、Arli 擴充欄位、程式碼範例 |
 | [docs/en/05-quick-start.md](docs/en/05-quick-start.md) | 快速開始:coding 與 roleplay 設定、支援客戶端(SillyTavern、Roo Code…) |
 | [docs/en/07-policies.md](docs/en/07-policies.md) | 條款與隱私:zero-log 承諾、資料處理、禁止用途 |
 | [docs/en/08-ecosystem.md](docs/en/08-ecosystem.md) | 生態系:r/ArliAI、OpenRouter 現況、HuggingFace 組織(78 模型)、社群評價 |
+| [docs/en/09-visual-overview.md](docs/en/09-visual-overview.md) | 📊 6 張 Mermaid 圖:架構、生態、API 地圖、定價、決策指南 |
+| [docs/en/10-comparison.md](docs/en/10-comparison.md) | ⚖️ Arli AI vs Ollama vs OpenRouter + 其他無審查 API 供應商 |
 | [docs/zh-TW/00-summary.md](docs/zh-TW/00-summary.md) | 繁體中文研究摘要 |
+| [docs/zh-TW/01-comparison.md](docs/zh-TW/01-comparison.md) | 繁中版方案比較(含決策流程圖) |
 | [research/zh-site-notes.md](research/zh-site-notes.md) | zh(簡體)版網站研究筆記,含簡繁術語對照表(約 55 條) |
+| [weekly/](weekly/) | 📅 每週快照(自動比對新增/移除模型) |
+| [scripts/snapshot.py](scripts/snapshot.py) | 快照產生器(`python3 scripts/snapshot.py`,免金鑰) |
+| [WEEKLY.md](WEEKLY.md) | 每週更新流程(約 10 分鐘) |
+| [CHANGELOG.md](CHANGELOG.md) | 變更紀錄 |
+
+### 架構速覽
+
+```mermaid
+flowchart LR
+    U["客戶端 (SillyTavern、Roo Code、OpenAI SDK)"] --> GW["api.arliai.com"]
+    GW --> TXT["vLLM 文字引擎 + LoRA 熱切換"]
+    GW --> IMG["圖像引擎 (SD.Next + vLLM-Omni)"]
+    TXT --> BASE["8-bit 基底: Gemma-4-31B、Qwen3.8-27B"]
+    GW -. "零日誌: prompts 絕不落地" .-> NO["(無持續性內容儲存)"]
+```
+
+### 每週更新
+
+Arli AI 的模型目錄每週都在變,而且官方提供免金鑰的監控 API,所以本 repo 每週發佈一份**帶日期的快照報告**,自動比對新增/移除的模型:
+
+```bash
+python3 scripts/snapshot.py   # 產生 weekly/snapshot-YYYY-MM-DD.md
+```
+
+最新一份:[weekly/snapshot-2026-12-08.md](weekly/snapshot-2026-12-08.md) — 流程見 [WEEKLY.md](WEEKLY.md)(約 10 分鐘)。
 
 ### 研究方法
 
@@ -110,7 +169,8 @@
 
 1. 首頁 FAQ 仍提到「Starter」方案,但定價頁已不存在 — 免費層移除後的歷史遺留。
 2. OpenRouter 上的 Arliai 整合實質已停擺:僅 1 個模型(QwQ 32B RpR v1),自 2026-01-04 起無人提供服務;生態重心已回到自有平台與 HuggingFace 發布(Derestricted / RpR 系列)。
-3. 模型詳情頁為 client 端渲染,快照無法取得各模型的 context/排名數值;僅能取得完整 A–Z 模型名稱清單(JSON-LD)。
+3. 模型詳情頁為 client 端渲染,快照無法取得各模型的 context/排名數值;僅能取得完整 A–Z 模型名稱清單(JSON-LD)。(v1.1 已解決:公開 API `/model/all` 提供完整規格 — 見 [03a-model-specs.md](docs/en/03a-model-specs.md)。)
+4. 公開 API 揭露了真實流量:**DeepSeek-V4.1-Flash-1017(552B、官方發行模型)是流量之王** — 每天約 14.1 萬請求、即時繁忙度約 57.7%,遠超所有 Gemma/Qwen 微調模型。「無審查微調目錄」與「官方大模型層」並存,且角色不同。
 
 ---
 
