@@ -8,6 +8,20 @@ An independent guide to [Arli AI](https://www.arliai.com/) models, pricing and A
 
 ---
 
+## Reading the first catalog diff · 如何讀第一份差異表
+
+The [December 8 snapshot](https://github.com/tboydar/awesome-arliai-com/blob/d7dce305564f951c7b67d3d056ced6f3ec14e226/weekly/snapshot-2026-12-08.md) labels 151 entries as added. Count the `added to platform` dates in that section before interpreting the number.
+
+| Date on the model record | Entries |
+| --- | ---: |
+| 2025 | 2 |
+| 2026 | 149 |
+| First snapshot total | 151 |
+
+The dates run from September 25, 2025 through December 5, 2026. This first observation establishes a baseline. To measure a week of catalog changes, compare two dated lists with the same scope. Keep **newly observed**, **newly listed by the provider** and **back online** as separate events.
+
+首份快照的 151 筆是比對起點。其中兩筆的上架日早在 2025 年。下一份快照若顯示某個模型重新上線，請先查上一份完整清單的模型識別碼，再判斷它是恢復服務或首次出現。
+
 ## English
 
 ### About Arli AI
