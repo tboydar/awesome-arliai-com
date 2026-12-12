@@ -1,6 +1,8 @@
 # awesome-arliai-com
 
-> A complete research collection for **Arli AI** ([arliai.com](https://www.arliai.com/)) — an unrestricted, zero-log AI inference platform. / **Arli AI 服務完整研究收錄** — 無限制、零日誌的 AI 推理平台。
+An independent guide to [Arli AI](https://www.arliai.com/) models, pricing and API behavior. Start with the [policy notes](docs/en/07-policies.md) or the [weekly snapshot](weekly/snapshot-2026-12-08.md). Privacy statements summarize the provider’s published claims.
+
+這份獨立研究整理 Arli AI 的模型、價格與 API。先讀[繁中摘要](docs/zh-TW/00-summary.md)或[服務比較](docs/zh-TW/01-comparison.md)。資料保存政策依供應商公開說明整理，未經獨立稽核。
 
 **English** | [繁體中文](#繁體中文)
 
@@ -10,7 +12,7 @@
 
 ### About Arli AI
 
-**Arli AI** is a cost-effective, unrestricted and reliable AI inference platform offering LLM inference and image generation via an OpenAI-compatible API.
+**Arli AI** is an AI inference platform offering LLM inference and image generation via an OpenAI-compatible API.
 
 - **Website**: https://www.arliai.com
 - **API Base URL**: `https://api.arliai.com`
@@ -22,13 +24,13 @@
 
 | Item | Detail |
 |---|---|
-| Positioning | Unrestricted + zero-log AI inference, all models run in-house on own servers |
+| Provider positioning | Unrestricted + zero-log AI inference, all models run in-house on own servers |
 | Services | Text generation (chat/completions), embeddings, image generation (SD.Next-compatible + OpenAI Images API) |
 | Pricing | 4 flat plans: Core $15 / Plus $20 / Pro $30 / Max $160 per month — all with **unlimited tokens & requests** |
 | Plan differences | Parallel request slots (1/1/2/6), priority, max context (32K → 512K), image resolution cap (3MP/6MP) |
 | Model catalog | 239 models (2026-12-07 snapshot): 151 text-gen, 87 image, 1 embedding, 0 decision |
 | Base models | Gemma-4-31B (~80%) & Qwen3.8-27B (~17%) fine-tunes, hosted via LoRA hot-swapping with 8-bit quantization |
-| Privacy | Prompts/outputs "never touch storage media"; only content-less usage metadata kept (max 60 days) |
+| Privacy (provider statement) | Prompts/outputs "never touch storage media"; only content-less usage metadata kept (max 60 days) |
 | Monitoring | Public key-free endpoints: `GET /model/all`, `GET /model/busyness/live` |
 
 ### Repository Contents
